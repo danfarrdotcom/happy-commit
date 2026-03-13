@@ -1,0 +1,177 @@
+{
+  "name": "happy-commit",
+  "displayName": "Happy Commit",
+  "description": "Surfaces actionable diagnostics and clickable output when Git pre-commit hooks fail in VS Code.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Source Control",
+    "Linters"
+  ],
+  "keywords": [
+    "git",
+    "pre-commit",
+    "husky",
+    "lint-staged",
+    "eslint",
+    "diagnostics"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:happyCommit.errorsView",
+    "onCommand:happyCommit.commit",
+    "onCommand:happyCommit.openErrorList",
+    "onCommand:happyCommit.parseLastGitErrors",
+    "onCommand:happyCommit.openProblems",
+    "onCommand:happyCommit.openOutput",
+    "onCommand:happyCommit.openFirstError",
+    "onCommand:happyCommit.retryCommit",
+    "onCommand:happyCommit.clearDiagnostics"
+  ],
+  "main": "./dist/extension.js",
+  "files": [
+    "dist/**",
+    "media/**",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "extensionDependencies": [
+    "vscode.git"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "happyCommit.commit",
+        "title": "Commit with Happy Commit",
+        "category": "Happy Commit",
+        "icon": {
+          "light": "media/commit-light.svg",
+          "dark": "media/commit-dark.svg"
+        }
+      },
+      {
+        "command": "happyCommit.openErrorList",
+        "title": "Open Error List",
+        "category": "Happy Commit",
+        "icon": {
+          "light": "media/list-light.svg",
+          "dark": "media/list-dark.svg"
+        }
+      },
+      {
+        "command": "happyCommit.parseLastGitErrors",
+        "title": "Parse Last Git Errors",
+        "category": "Happy Commit"
+      },
+      {
+        "command": "happyCommit.openProblems",
+        "title": "Open Problems",
+        "category": "Happy Commit"
+      },
+      {
+        "command": "happyCommit.openOutput",
+        "title": "Open Output",
+        "category": "Happy Commit"
+      },
+      {
+        "command": "happyCommit.openFirstError",
+        "title": "Open First Error",
+        "category": "Happy Commit"
+      },
+      {
+        "command": "happyCommit.retryCommit",
+        "title": "Retry Commit",
+        "category": "Happy Commit",
+        "icon": {
+          "light": "media/retry-light.svg",
+          "dark": "media/retry-dark.svg"
+        }
+      },
+      {
+        "command": "happyCommit.clearDiagnostics",
+        "title": "Clear Diagnostics",
+        "category": "Happy Commit",
+        "icon": {
+          "light": "media/clear-light.svg",
+          "dark": "media/clear-dark.svg"
+        }
+      }
+    ],
+    "viewsContainers": {
+      "panel": [
+        {
+          "id": "happyCommit",
+          "title": "Happy Commit",
+          "icon": {
+            "light": "media/panel-light.svg",
+            "dark": "media/panel-dark.svg"
+          }
+        }
+      ]
+    },
+    "views": {
+      "happyCommit": [
+        {
+          "id": "happyCommit.errorsView",
+          "name": "Errors"
+        }
+      ]
+    },
+    "menus": {
+      "scm/title": [
+        {
+          "command": "happyCommit.commit",
+          "when": "scmProvider == git",
+          "group": "navigation@0"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "happyCommit.openErrorList",
+          "when": "view == happyCommit.errorsView",
+          "group": "navigation@0"
+        },
+        {
+          "command": "happyCommit.retryCommit",
+          "when": "view == happyCommit.errorsView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "happyCommit.clearDiagnostics",
+          "when": "view == happyCommit.errorsView",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Happy Commit",
+      "properties": {
+        "happyCommit.autoOpenFirstError": {
+          "type": "boolean",
+          "default": false,
+          "description": "Open the first parsed error automatically after a pre-commit failure is detected."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "tsc --noEmit -p ./",
+    "package:vsix": "vsce package --allow-missing-repository",
+    "publish:vsix": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.24",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.7.1",
+    "typescript": "^5.8.2"
+  }
+}

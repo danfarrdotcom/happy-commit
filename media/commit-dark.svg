@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+  <mask id="happy-commit-dark-mask">
+    <rect width="16" height="16" fill="white"/>
+    <circle cx="5.75" cy="6.25" r="0.95" fill="black"/>
+    <circle cx="10.25" cy="6.25" r="0.95" fill="black"/>
+    <path
+      d="M5.2 9.2c.56 1.02 1.56 1.58 2.8 1.58 1.24 0 2.24-.56 2.8-1.58"
+      stroke="black"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    />
+  </mask>
+  <rect x="1.5" y="1.5" width="13" height="13" rx="3.4" fill="#C5C5C5" mask="url(#happy-commit-dark-mask)"/>
+</svg>
