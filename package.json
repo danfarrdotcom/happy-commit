@@ -2,15 +2,18 @@
   "name": "happy-commit",
   "displayName": "Happy Commit",
   "description": "Surfaces actionable diagnostics and clickable output when Git pre-commit hooks fail in VS Code.",
-  "version": "0.0.1",
-  "publisher": "local",
+  "version": "0.0.2",
+  "publisher": "DanFarr",
   "license": "MIT",
   "icon": "media/icon.png",
+  "repository": {
+    "url": "https://github.com/danfarrdotcom/happy-commit"
+  },
   "engines": {
     "vscode": "^1.85.0"
   },
   "categories": [
-    "Source Control",
+    "Formatters",
     "Linters"
   ],
   "keywords": [
@@ -36,7 +39,8 @@
   "main": "./dist/extension.js",
   "files": [
     "dist/**",
-    "media/**",
+    "media/*.svg",
+    "media/icon.png",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"

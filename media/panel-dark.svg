@@ -1,14 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-  <mask id="happy-panel-dark-mask">
-    <rect width="16" height="16" fill="white"/>
-    <circle cx="5.75" cy="6.25" r="0.95" fill="black"/>
-    <circle cx="10.25" cy="6.25" r="0.95" fill="black"/>
+  <rect x="1" y="1" width="14" height="14" rx="3.2" fill="#FFDD33"/>
+  <g transform="translate(5.2 5.5)">
+    <rect x="-1.45" y="-1.45" width="2.9" height="2.9" rx="0.45" transform="rotate(45)" fill="#000000"/>
     <path
-      d="M5.2 9.2c.56 1.02 1.56 1.58 2.8 1.58 1.24 0 2.24-.56 2.8-1.58"
-      stroke="black"
-      stroke-width="1.6"
+      d="M-0.52 -1.02 L-0.08 -0.58 M-0.08 -0.58 V0.48 M-0.08 -0.58 L0.62 0.02"
+      stroke="#FFDD33"
+      stroke-width="0.34"
       stroke-linecap="round"
+      stroke-linejoin="round"
     />
-  </mask>
-  <rect x="1.5" y="1.5" width="13" height="13" rx="3.4" fill="#C5C5C5" mask="url(#happy-panel-dark-mask)"/>
+    <circle cx="-0.08" cy="-0.58" r="0.26" fill="#FFDD33"/>
+    <circle cx="-0.08" cy="0.68" r="0.26" fill="#FFDD33"/>
+    <circle cx="0.82" cy="0.02" r="0.26" fill="#FFDD33"/>
+  </g>
+  <g transform="translate(10.8 5.5)">
+    <rect x="-1.45" y="-1.45" width="2.9" height="2.9" rx="0.45" transform="rotate(45)" fill="#000000"/>
+    <path
+      d="M-0.52 -1.02 L-0.08 -0.58 M-0.08 -0.58 V0.48 M-0.08 -0.58 L0.62 0.02"
+      stroke="#FFDD33"
+      stroke-width="0.34"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <circle cx="-0.08" cy="-0.58" r="0.26" fill="#FFDD33"/>
+    <circle cx="-0.08" cy="0.68" r="0.26" fill="#FFDD33"/>
+    <circle cx="0.82" cy="0.02" r="0.26" fill="#FFDD33"/>
+  </g>
+  <path
+    d="M3.5 9.15 C4.65 12.1 11.35 12.1 12.5 9.15"
+    stroke="#000000"
+    stroke-width="0.92"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <ellipse cx="3.58" cy="9" rx="0.48" ry="0.96" transform="rotate(34 3.58 9)" fill="#000000"/>
+  <ellipse cx="12.42" cy="9" rx="0.48" ry="0.96" transform="rotate(-34 12.42 9)" fill="#000000"/>
 </svg>
